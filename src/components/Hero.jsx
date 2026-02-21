@@ -1,8 +1,52 @@
+import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'motion/react'
 
 const name = 'James Newman'
+const roles = ['A Python Developer', 'A Frontend Developer', 'A Backend Developer']
+
+const TYPING_SPEED = 80
+const DELETING_SPEED = 40
+const PAUSE_AFTER_TYPE = 2000
+const PAUSE_AFTER_DELETE = 500
+
+function useTypewriter(strings) {
+  const [text, setText] = useState('')
+  const [index, setIndex] = useState(0)
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  const tick = useCallback(() => {
+    const current = strings[index]
+
+    if (!isDeleting) {
+      setText(current.slice(0, text.length + 1))
+      if (text.length + 1 === current.length) {
+        setTimeout(() => setIsDeleting(true), PAUSE_AFTER_TYPE)
+        return
+      }
+    } else {
+      setText(current.slice(0, text.length - 1))
+      if (text.length - 1 === 0) {
+        setIsDeleting(false)
+        setIndex((index + 1) % strings.length)
+        return PAUSE_AFTER_DELETE
+      }
+    }
+    return isDeleting ? DELETING_SPEED : TYPING_SPEED
+  }, [text, index, isDeleting, strings])
+
+  useEffect(() => {
+    const delay = tick()
+    if (delay == null) return
+    const timeout = setTimeout(tick, delay)
+    return () => clearTimeout(timeout)
+  }, [tick])
+
+  return text
+}
 
 export default function Hero() {
+  const typed = useTypewriter(roles)
+
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6">
       {/* Name with staggered letter animation */}
@@ -30,15 +74,18 @@ export default function Hero() {
         ))}
       </motion.h1>
 
-      {/* Tagline with typewriter effect */}
-      <motion.p
-        className="relative mt-6 text-lg sm:text-xl text-muted font-medium"
+      {/* Typewriter roles */}
+      <motion.div
+        className="relative mt-6 h-8 flex items-center justify-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.8 }}
       >
-        Full-Stack Software Engineer
-      </motion.p>
+        <span className="text-lg sm:text-xl text-muted font-medium">
+          {typed}
+        </span>
+        <span className="inline-block w-[2px] h-6 bg-accent ml-0.5 animate-pulse" />
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.div
