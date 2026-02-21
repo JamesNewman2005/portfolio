@@ -10,12 +10,12 @@ const socials = [
   {
     icon: FiLinkedin,
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/james-newman',
+    href: 'https://www.linkedin.com/in/james-newman-7156b53b1/',
   },
   {
     icon: FiMail,
     label: 'Email',
-    href: 'mailto:james@example.com',
+    href: 'mailto:jamienewman2005@gmail.com',
   },
 ]
 
