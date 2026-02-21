@@ -47,7 +47,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
               viewport={{ once: true }}
-              className="group relative rounded-xl bg-card border border-card-border p-6 hover:border-accent/50 transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.3)] flex flex-col"
+              className="group relative rounded-xl bg-card/80 backdrop-blur-sm border border-card-border p-6 hover:border-accent/50 transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.3)] flex flex-col"
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-xl font-semibold group-hover:text-accent transition-colors duration-200">
