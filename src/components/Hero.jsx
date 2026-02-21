@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 
 const name = 'James Newman'
@@ -11,35 +11,44 @@ const PAUSE_AFTER_DELETE = 800
 
 function useTypewriter(strings) {
   const [text, setText] = useState('')
-  const [index, setIndex] = useState(0)
-  const [isDeleting, setIsDeleting] = useState(false)
-
-  const tick = useCallback(() => {
-    const current = strings[index]
-
-    if (!isDeleting) {
-      setText(current.slice(0, text.length + 1))
-      if (text.length + 1 === current.length) {
-        setTimeout(() => setIsDeleting(true), PAUSE_AFTER_TYPE)
-        return
-      }
-    } else {
-      setText(current.slice(0, text.length - 1))
-      if (text.length - 1 === 0) {
-        setIsDeleting(false)
-        setIndex((index + 1) % strings.length)
-        return PAUSE_AFTER_DELETE
-      }
-    }
-    return isDeleting ? DELETING_SPEED : TYPING_SPEED
-  }, [text, index, isDeleting, strings])
+  const state = useRef({ index: 0, charPos: 0, isDeleting: false })
 
   useEffect(() => {
-    const delay = tick()
-    if (delay == null) return
-    const timeout = setTimeout(tick, delay)
+    let timeout
+
+    function tick() {
+      const { index, isDeleting } = state.current
+      const current = strings[index]
+
+      if (!isDeleting) {
+        state.current.charPos++
+        setText(current.slice(0, state.current.charPos))
+
+        if (state.current.charPos === current.length) {
+          timeout = setTimeout(() => {
+            state.current.isDeleting = true
+            tick()
+          }, PAUSE_AFTER_TYPE)
+          return
+        }
+        timeout = setTimeout(tick, TYPING_SPEED)
+      } else {
+        state.current.charPos--
+        setText(current.slice(0, state.current.charPos))
+
+        if (state.current.charPos === 0) {
+          state.current.isDeleting = false
+          state.current.index = (index + 1) % strings.length
+          timeout = setTimeout(tick, PAUSE_AFTER_DELETE)
+          return
+        }
+        timeout = setTimeout(tick, DELETING_SPEED)
+      }
+    }
+
+    timeout = setTimeout(tick, PAUSE_AFTER_DELETE)
     return () => clearTimeout(timeout)
-  }, [tick])
+  }, [strings])
 
   return text
 }
