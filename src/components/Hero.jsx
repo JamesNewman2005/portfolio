@@ -4,10 +4,10 @@ import { motion } from 'motion/react'
 const name = 'James Newman'
 const roles = ['A Python Developer', 'A Frontend Developer', 'A Backend Developer']
 
-const TYPING_SPEED = 80
-const DELETING_SPEED = 40
-const PAUSE_AFTER_TYPE = 2000
-const PAUSE_AFTER_DELETE = 500
+const TYPING_SPEED = 150
+const DELETING_SPEED = 80
+const PAUSE_AFTER_TYPE = 3000
+const PAUSE_AFTER_DELETE = 800
 
 function useTypewriter(strings) {
   const [text, setText] = useState('')

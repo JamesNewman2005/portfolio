@@ -2,10 +2,10 @@ import { useEffect } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 
 const orbs = [
-  { color: '#3b82f6', size: 600, left: '15%', top: '15%', speed: 0.12 },
-  { color: '#8b5cf6', size: 500, left: '65%', top: '25%', speed: 0.08 },
-  { color: '#06b6d4', size: 450, left: '35%', top: '65%', speed: 0.15 },
-  { color: '#6366f1', size: 550, left: '75%', top: '70%', speed: 0.1 },
+  { color: '#3b82f6', size: 800, left: '20%', top: '20%', speed: 0.15 },
+  { color: '#8b5cf6', size: 700, left: '70%', top: '25%', speed: 0.1 },
+  { color: '#06b6d4', size: 650, left: '30%', top: '65%', speed: 0.2 },
+  { color: '#6366f1', size: 750, left: '75%', top: '70%', speed: 0.12 },
 ]
 
 export default function AuroraBackground() {
@@ -33,7 +33,7 @@ export default function AuroraBackground() {
       <div
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse at 50% 50%, transparent 30%, #0a0a0a 70%)',
+          background: 'radial-gradient(ellipse at 50% 50%, transparent 40%, #0a0a0a 85%)',
         }}
       />
     </div>
@@ -52,8 +52,9 @@ function Orb({ orb, smoothX, smoothY }) {
         top: orb.top,
         width: orb.size,
         height: orb.size,
-        background: `radial-gradient(circle, ${orb.color}80 0%, ${orb.color}20 40%, transparent 70%)`,
-        filter: 'blur(80px)',
+        background: `radial-gradient(circle, ${orb.color} 0%, ${orb.color}90 25%, ${orb.color}30 50%, transparent 70%)`,
+        filter: 'blur(60px)',
+        opacity: 0.45,
         x,
         y,
         translate: '-50% -50%',
