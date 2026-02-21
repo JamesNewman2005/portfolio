@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 
 const name = 'James Newman'
-const roles = ['A Python Developer', 'A Frontend Developer', 'A Backend Developer']
+const roles = ['I build software.', 'I automate everything.', 'I ship products.', 'I solve problems.']
 
 const TYPING_SPEED = 150
 const DELETING_SPEED = 80
