@@ -5,9 +5,6 @@ const name = 'James Newman'
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6">
-      {/* Gradient orb */}
-      <div className="absolute w-[500px] h-[500px] rounded-full bg-accent/20 blur-[120px] animate-pulse" />
-
       {/* Name with staggered letter animation */}
       <motion.h1
         className="relative text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-center"
