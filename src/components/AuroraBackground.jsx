@@ -1,19 +1,23 @@
 import { useEffect } from 'react'
-import { motion, useMotionValue, useSpring } from 'motion/react'
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+
+const orbs = [
+  { color: '#3b82f6', size: 600, left: '15%', top: '15%', speed: 0.12 },
+  { color: '#8b5cf6', size: 500, left: '65%', top: '25%', speed: 0.08 },
+  { color: '#06b6d4', size: 450, left: '35%', top: '65%', speed: 0.15 },
+  { color: '#6366f1', size: 550, left: '75%', top: '70%', speed: 0.1 },
+]
 
 export default function AuroraBackground() {
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
-
-  const springX = useSpring(mouseX, { stiffness: 30, damping: 40 })
-  const springY = useSpring(mouseY, { stiffness: 30, damping: 40 })
+  const smoothX = useSpring(mouseX, { stiffness: 25, damping: 30 })
+  const smoothY = useSpring(mouseY, { stiffness: 25, damping: 30 })
 
   useEffect(() => {
     const handleMouseMove = (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 80
-      const y = (e.clientY / window.innerHeight - 0.5) * 80
-      mouseX.set(x)
-      mouseY.set(y)
+      mouseX.set(e.clientX - window.innerWidth / 2)
+      mouseY.set(e.clientY - window.innerHeight / 2)
     }
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
@@ -21,27 +25,39 @@ export default function AuroraBackground() {
 
   return (
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-      {/* Aurora gradient layer - follows mouse */}
-      <motion.div
-        className="absolute -inset-[100px] opacity-30 blur-[100px] will-change-transform animate-aurora"
-        style={{
-          x: springX,
-          y: springY,
-          backgroundImage: `
-            repeating-linear-gradient(100deg, #3b82f6 10%, #8b5cf6 15%, #06b6d4 20%, #3b82f6 25%, #6366f1 30%),
-            repeating-linear-gradient(100deg, #0a0a0a 0%, #0a0a0a 7%, transparent 10%, transparent 12%, #0a0a0a 16%)
-          `,
-          backgroundSize: '300% 300%, 200% 200%',
-        }}
-      />
+      {orbs.map((orb, i) => (
+        <Orb key={i} orb={orb} smoothX={smoothX} smoothY={smoothY} />
+      ))}
 
-      {/* Radial vignette overlay for depth */}
+      {/* Vignette */}
       <div
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse at 50% 50%, transparent 20%, #0a0a0a 80%)',
+          background: 'radial-gradient(ellipse at 50% 50%, transparent 30%, #0a0a0a 70%)',
         }}
       />
     </div>
+  )
+}
+
+function Orb({ orb, smoothX, smoothY }) {
+  const x = useTransform(smoothX, (v) => v * orb.speed)
+  const y = useTransform(smoothY, (v) => v * orb.speed)
+
+  return (
+    <motion.div
+      className="absolute rounded-full"
+      style={{
+        left: orb.left,
+        top: orb.top,
+        width: orb.size,
+        height: orb.size,
+        background: `radial-gradient(circle, ${orb.color}80 0%, ${orb.color}20 40%, transparent 70%)`,
+        filter: 'blur(80px)',
+        x,
+        y,
+        translate: '-50% -50%',
+      }}
+    />
   )
 }
